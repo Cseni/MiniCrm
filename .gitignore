@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Node.js
+node_modules/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Vite
+dist/
+
+# Docker
+docker-data/
+
+# OS
+.DS_Store
+Thumbs.db

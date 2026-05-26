@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: minicrm-postgres
+    environment:
+      POSTGRES_DB: minicrm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./MiniCrm.Api/MiniCrm.Api
+      dockerfile: Dockerfile
+    container_name: minicrm-backend
+    depends_on:
+      - postgres
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=minicrm;Username=postgres;Password=postgres"
+      ASPNETCORE_URLS: "http://+:8080"
+      ASPNETCORE_ENVIRONMENT: "Development"
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./minicrm-frontend
+      dockerfile: Dockerfile
+    container_name: minicrm-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
